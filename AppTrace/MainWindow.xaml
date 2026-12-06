@@ -1,81 +1,144 @@
-﻿<Window x:Class="AppTrace.MainWindow"
+<ui:FluentWindow x:Class="AppTrace.MainWindow"
         x:Name="window"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:AppTrace"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:props="clr-namespace:AppTrace.Properties"
         mc:Ignorable="d"
-        Title="MainWindow"
+        Title="AppTrace"
         Height="1160"
-        Width="1899">
+        Width="1899"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource TextForegroundBrush}" WindowStartupLocation="CenterScreen">
+    
+    
+    <Window.Resources>
+        <DataTemplate x:Key="InstalledProgramsTemplate">
+            <ui:ListView>
+            
+            </ui:ListView>
+        </DataTemplate>
+        </Window.Resources>
+
 
     <Grid x:Name="MainGrid">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="236*"/>
-            <ColumnDefinition Width="397*"/>
+            <ColumnDefinition Width="0*"/>
+            <ColumnDefinition Width="587*"/>
+            <ColumnDefinition Width="1312*"/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition Height="77" />
+            <RowDefinition Height="0*" />
+            <RowDefinition/>
             <RowDefinition Height="40" />
         </Grid.RowDefinitions>
 
         <!-- Toolbar über die gesamte Fensterbreite -->
-        <ToolBarTray Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,1077" Grid.RowSpan="2">
-            <ToolBar HorizontalAlignment="Stretch">
-                <Button Content="Einstellungen" />
+        <ui:TitleBar Grid.ColumnSpan="2" Margin="0,0,587,0" Height="48" VerticalAlignment="Center"/>
+
+        <!-- Toolbar über die gesamte Fensterbreite -->
+        <ToolBarTray Grid.Row="0" Margin="0,50,0,1" Grid.Column="1" Grid.ColumnSpan="2">
+            <ToolBar>
+                <Button x:Name="Settings" Content="Einstellungen" Click="Button_Click" Height="25px" Margin="0" FontSize="11">
+                    <Button.Style>
+                        <Style/>
+                    </Button.Style>
+                </Button>
             </ToolBar>
         </ToolBarTray>
 
         <!-- Hauptinhalt -->
-        <ListView x:Name="InstalledPrograms"
-                  Grid.Row="1"
-                  SelectionMode="Single"
-                  Margin="0,10,1188,0" Grid.ColumnSpan="2">
-
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Icon"
-                                    Width="50">
+        <ui:ListView x:Name="InstalledPrograms"
+                  Grid.Row="2"
+                  SelectionMode="Single" Margin="10,47,0,10" Grid.Column="1" 
+                     ItemTemplate="{StaticResource InstalledProgramsTemplate}">
+            <ui:ListView.View>
+                <GridView x:Name="GridInstalledPrograms">
+                    <GridViewColumn x:Name="IconColumn"
+                     Header="Icon"
+                     Width="50" >
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <Image Source="{Binding Icon}"
-                                       Width="32"
-                                       Height="32"
-                                       Stretch="Uniform" />
+                                <ui:Image Source="{Binding Icon}"
+                                         Width="32"
+                                            Height="32"
+                                            Stretch="Uniform"
+                                            />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
+                    <GridViewColumn x:Name="NameColumn"
+                        Header="Programmname"
+                     Width="50"
+                     DisplayMemberBinding="{Binding Name}"
+                     />
+                    
+                    <GridViewColumn x:Name="PublisherColumn"
+                     Header="Hersteller"
+                     Width="200"
+                     DisplayMemberBinding="{Binding Publisher}" 
+                        />
+                    
+                    <GridViewColumn x:Name="VersionColumn"
+                     Header="Version"
+                     Width="110"
+                     DisplayMemberBinding="{Binding Version}" 
+                     />
+                    
+                    <GridViewColumn x:Name="SizeColumn"
+                     Header="Größe"
+                     Width="70"
+                     DisplayMemberBinding="{Binding FormattedSize}" 
+                     />
+                    
+                    <GridViewColumn x:Name="RegistryKeyPathColumn"
+                         Header="Registrykeypfad"
+                         Width="220"
+                         DisplayMemberBinding="{Binding RegistryKeyPath}"/>
 
-                    <GridViewColumn Header="Programmname"
-                                    Width="150"
-                                    DisplayMemberBinding="{Binding Name}"/>
+                    <GridViewColumn x:Name="RegistrySizeColumn"
+                         Header="Registrygröße"
+                         Width="100"
+                         DisplayMemberBinding="{Binding RegistrySize}"/>
 
-                    <GridViewColumn Header="Hersteller"
-                                    Width="200"
-                                    DisplayMemberBinding="{Binding Publisher}" />
+                    <GridViewColumn x:Name="InstallationDateColumn"
+                         Header="Installationsdatum"
+                         Width="140"
+                         DisplayMemberBinding="{Binding Installationdate, StringFormat={}{0:dd.MM.yyyy}}"/>
 
-                    <GridViewColumn Header="Version"
-                                    Width="110"
-                                    DisplayMemberBinding="{Binding Version}" />
+                    <GridViewColumn x:Name="InstallationPathColumn"
+                         Header="Installationspfad"
+                         Width="220"
+                         DisplayMemberBinding="{Binding InstallationPath}"/>
 
-                    <GridViewColumn Header="Größe"
-                                    Width="70"
-                                    DisplayMemberBinding="{Binding FormattedSize}" />
+                    <GridViewColumn x:Name="UninstallPathColumn"
+                         Header="Deinstallationspfad"
+                         Width="220"
+                         DisplayMemberBinding="{Binding UninstallPath}"/>
 
-                    <GridViewColumn Header="Registrierungsgröße"
-                                    Width="130"
-                                    DisplayMemberBinding="{Binding RegistrySize}" />
+                    <GridViewColumn x:Name="LastStartUpColumn"
+                         Header="Letzter Start"
+                         Width="140"
+                         DisplayMemberBinding="{Binding LastStartUp, StringFormat={}{0:dd.MM.yyyy HH:mm}}"/>
+
+
                 </GridView>
-            </ListView.View>
-        </ListView>
+            </ui:ListView.View>
 
-        <!-- Statusbereich -->
-        <StackPanel Grid.Row="2"
+
+
+        </ui:ListView>
+            
+            
+            
+        <StackPanel Grid.Row="3"
                     Orientation="Horizontal"
                     Margin="10,0,10,0"
-                    VerticalAlignment="Center" Grid.ColumnSpan="2">
+                    VerticalAlignment="Center" Grid.ColumnSpan="2" Height="18" Grid.Column="1">
 
             <Label x:Name="label"
                    Content="Gefundene Programme:"
@@ -85,6 +148,79 @@
                    Content="0"
                    Padding="0"
                    Margin="10,0,0,0" />
+
+
+
+
         </StackPanel>
+        <!-- Rechte Seite (Spalte 2, Zeile 1): Detail-Card für das gewählte Programm -->
+        <ui:Card Grid.Row="2"
+                 Grid.Column="2"
+                 Margin="5,17,21,10"
+                 VerticalAlignment="Stretch"
+                 DataContext="{Binding SelectedItem, ElementName=InstalledPrograms}" Grid.RowSpan="2">
+            <Grid>
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" Margin="0,0,-15,0" Height="974" Grid.Column="0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12" >
+                        <ui:Image Source="{Binding Icon}" Width="48" Height="48" Margin="0,0,12,0" />
+                        <StackPanel VerticalAlignment="Center">
+                            <ui:TextBlock Text="{Binding Name}" FontTypography="Title" TextWrapping="Wrap" />
+                            <ui:TextBlock Text="{Binding Publisher}" Appearance="Secondary" TextWrapping="Wrap" />
+                              </StackPanel>
+                        
+                    </StackPanel>
+
+                    <ui:TextBlock Text="{Binding Publisher, StringFormat=Hersteller: \{0\}}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                    <ui:TextBlock Text="{Binding Version, StringFormat=Version: \{0\}}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                    <ui:TextBlock Text="{Binding FormattedSize, StringFormat=Größe: \{0\}}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                    <ui:TextBlock Text="{Binding InstallationPath, StringFormat=Installationspfad: \{0\}}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                    <ui:TextBlock Text="{Binding UninstallPath, StringFormat=Deinstallationspfad: \{0\}}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                    <ui:TextBlock Text="{Binding RegistryKeyPath, StringFormat=Registrykeypfad: \{0\}}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                    <ui:TextBlock Text="{Binding LastStartUp, StringFormat=Letzter Start: \{0\}}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                        <ui:Button x:Name="DeinstallierenButton" Tag ="{Binding UninstallPath}" Content="Programm deinstallieren"  Click="DeinstallierenButton_Click" CommandParameter="test">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="IsEnabled" Value="True" />
+                                    <Style.Triggers>
+                                        <!-- Deaktivieren, wenn TextBox leer ist -->
+                                        <DataTrigger Binding="{Binding UninstallPath}" Value="">
+                                            <Setter Property="IsEnabled" Value="False" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </ui:Button>
+
+
+
+                        <ui:TextBlock Text="Enthaltene MSI-/Wix-Pakete" FontTypography="Subtitle" Margin="0,8,0,4" />
+                    
+                    
+                    <ui:ListView x:Name="MSIWixBundle"
+                                 ItemsSource="{Binding InstalledBundlePackage}" Height="320" SelectionChanged="MSIWixBundle_SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Visible">
+                        <ui:ListView.View>
+                            <ui:GridView>
+                                <ui:GridViewColumn Header="Paket" Width="220"
+                                                   DisplayMemberBinding="{Binding PackageDisplayName}" />
+                                <ui:GridViewColumn Header="Version" Width="100"
+                                                   DisplayMemberBinding="{Binding PackageVersion}" />
+                                <ui:GridViewColumn Header="Installationspfad" Width="250"
+                                                   DisplayMemberBinding="{Binding InstallLocation}" />
+                                <ui:GridViewColumn Header="Paket-ID" Width="180"
+                                                   DisplayMemberBinding="{Binding ProductCodeOrId}" />
+                            </ui:GridView>
+                        </ui:ListView.View>
+                    </ui:ListView>
+                </StackPanel>
+            </ScrollViewer>
+            </Grid>
+        </ui:Card>
+        <TextBox x:Name ="SearchBox" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="10,6,0,0" Grid.Row="2" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="SearchBox_TextChanged"/>
+
+
+        <!-- Statusbereich -->
+
     </Grid>
-</Window>
+</ui:FluentWindow>

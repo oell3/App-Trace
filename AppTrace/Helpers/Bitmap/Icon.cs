@@ -1,15 +1,13 @@
 ﻿using System.IO;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
 
-namespace AppTrace.Helpers.Icons
+namespace AppTrace.Helpers.Bitmap
 {
-    internal class RegistryIcon
+    internal partial class RegistryIcon
     {
-
-        public BitmapSource? LoadImage(string? registryValue)
+        public static BitmapSource? LoadImage(string? registryValue)
         {
             if (string.IsNullOrWhiteSpace(registryValue))
             {
@@ -36,7 +34,7 @@ namespace AppTrace.Helpers.Icons
 
             if (extension.Equals(".ico", StringComparison.OrdinalIgnoreCase))
             {
-                return LoadIconFile(path);
+                return ImageLoadIconFile(path);
             }
 
             if (extension.Equals(".exe", StringComparison.OrdinalIgnoreCase) ||
@@ -48,7 +46,7 @@ namespace AppTrace.Helpers.Icons
             return null;
         }
 
-        private BitmapSource? LoadIconFile(string path)
+        private static BitmapImage? ImageLoadIconFile(string path)
         {
             var image = new BitmapImage();
 
@@ -61,7 +59,7 @@ namespace AppTrace.Helpers.Icons
             return image;
         }
 
-        private BitmapSource? LoadExecutableIcon(string path)
+        private static BitmapSource? LoadExecutableIcon(string path)
         {
             using System.Drawing.Icon? extractedIcon =
                 System.Drawing.Icon.ExtractAssociatedIcon(path);
@@ -86,12 +84,9 @@ namespace AppTrace.Helpers.Icons
             }
             finally
             {
-                DestroyIcon(hIcon);
+                RegistryIconHelpers.DestroyIcon(hIcon);
             }
         }
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern bool DestroyIcon(IntPtr hIcon);
     }
 
 

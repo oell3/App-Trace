@@ -1,0 +1,57 @@
+<Windows.Ressources>
+    
+    <DataTemplate x:Key="InstalledProgramsTemplate">
+        <ui:ListView.View>
+        <ui:Image Source="{Binding Icon}"
+                               Width="32"
+                               Height="32"
+                               Stretch="Uniform"
+                               />
+        </DataTemplate>
+        
+        <GridView x:Name="GridInstalledPrograms">
+            <GridViewColumn Header="Icon"
+                            Width="50" >
+                <GridViewColumn.CellTemplate>
+                    <DataTemplate>
+                        <ui:Image x:Name="IconColumn" 
+                                Source="{Binding Icon}"
+                               Width="32"
+                               Height="32"
+                               Stretch="Uniform"
+                               />
+                    </DataTemplate>
+                </GridViewColumn.CellTemplate>
+            </GridViewColumn>
+            <ui:GridViewColumn x:Name="NameColumn"
+                Header="Test"
+                            Width="50"
+                            DisplayMemberBinding="{Binding Name}"
+                               Index="0"
+                            />
+
+            <ui:GridViewColumn x:Name="PublisherColumn"
+                Header="Hersteller"
+                            Width="200"
+                            DisplayMemberBinding="{Binding Publisher}" 
+                             
+                               />
+            <ui:GridViewColumn 
+                Header="Version"
+                            Width="110"
+                            DisplayMemberBinding="{Binding Version}" 
+                            />
+            <ui:GridViewColumn Header="Größe"
+                            Width="70"
+                            DisplayMemberBinding="{Binding FormattedSize}" 
+                            />
+            <ui:GridViewColumn Header="RegistryKeyPath"
+                                Width="70"
+                                DisplayMemberBinding="{Binding RegistryKeyPath}"/>
+            <ui:GridViewColumn Header="Letzter Start"
+            Width="70"
+            DisplayMemberBinding="{Binding LastStartUp}"
+             />
+        </GridView>
+
+</Windows.Ressources>

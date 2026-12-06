@@ -1,4 +1,4 @@
-﻿using AppTrace.Helpers.Icons;
+﻿using AppTrace.Helpers.Bitmap;
 using AppTrace.Helpers.RegistryEntrys;
 using AppTrace.Models;
 using Microsoft.Win32;
@@ -60,6 +60,21 @@ namespace AppTrace.Helpers
 
             ReadStoreApps(apps, addedNames);
 
+            var bundlePackages = BurnInstalledPackagesFinder.GetAllInstalledBundlePackages();
+            foreach (var app in apps)
+            {
+                var registryKeyName = app.RegistryKeyPath
+                    .Split(['\\'], StringSplitOptions.RemoveEmptyEntries)
+                    .LastOrDefault() ?? string.Empty;
+
+                app.InstalledBundlePackage = bundlePackages
+                    .Where(package =>
+                        (!string.IsNullOrEmpty(registryKeyName) &&
+                         string.Equals(package.BundleProviderKey, registryKeyName, StringComparison.OrdinalIgnoreCase)) ||
+                        string.Equals(package.BundleName, app.Name, StringComparison.OrdinalIgnoreCase))
+                    .DistinctBy(package => new { package.BundleProviderKey, package.PackageProviderKey })
+                    .ToList();
+            }
 
             return [.. apps.OrderBy(a => a.Name)];
         }
@@ -212,9 +227,7 @@ namespace AppTrace.Helpers
                     string? publisher = sk.GetValue("Publisher") as string;
                     string installPath = GetCleanInstallPath(sk, skName, displayName, publisher);
 
-                    RegistryIcon registryIcon = new();
-
-                    BitmapSource? DisplayIcon = registryIcon.LoadImage(sk.GetValue("DisplayIcon") as string ?? null);
+                    BitmapSource? DisplayIcon = RegistryIcon.LoadImage(sk.GetValue("DisplayIcon") as string ?? null);
 
                     apps.Add(new AppInfo
                     {

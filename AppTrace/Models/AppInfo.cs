@@ -11,7 +11,7 @@ namespace AppTrace.Models
         public string Version { get; set; } = string.Empty;
         public double SizeinMB { get; set; }
         public DateTime? LastStartUp { get; set; } = DateTime.MinValue;
-
+        public DateTime? Installationdate { get; set; }
         public string InstallationPath { get; set; } = string.Empty;
 
         public string UninstallPath { get; set; } = string.Empty;

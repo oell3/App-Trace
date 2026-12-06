@@ -7,13 +7,46 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
 	  <ApplicationManifest>app.manifest</ApplicationManifest>
+	  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	  <UserSecretsId>b44e7dbd-1631-4e3f-9b67-055486573a8e</UserSecretsId>
+	  <SignAssembly>True</SignAssembly>
+	  <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <Optimize>True</Optimize>
+    <WarningLevel>9999</WarningLevel>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <WarningLevel>9999</WarningLevel>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Helpers\Registry\**" />
-    <EmbeddedResource Remove="Helpers\Registry\**" />
-    <None Remove="Helpers\Registry\**" />
-    <Page Remove="Helpers\Registry\**" />
+    <EditorConfigFiles Remove="C:\Users\olive\source\repos\AppTrace\AppTrace\.editorconfig" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="C:\Users\olive\source\repos\AppTrace\AppTrace\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="6.0.1" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
 </Project>
