@@ -4,13 +4,15 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<UseWPF>true</UseWPF>
+	<UseWindowsForms>true</UseWindowsForms>
 	  <ApplicationManifest>app.manifest</ApplicationManifest>
 	  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	  <UserSecretsId>b44e7dbd-1631-4e3f-9b67-055486573a8e</UserSecretsId>
 	  <SignAssembly>True</SignAssembly>
 	  <PlatformTarget>AnyCPU</PlatformTarget>
+	  <ApplicationIcon>App_Trace.ico</ApplicationIcon>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -23,7 +25,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
     <EditorConfigFiles Remove="C:\Users\olive\source\repos\AppTrace\AppTrace\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="App_Trace.ico" />
   </ItemGroup>
 
   <ItemGroup>
