@@ -21,7 +21,7 @@
       <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="Listview_Publisher" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">True</Value>
+      <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="Listview_Version" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
@@ -29,7 +29,7 @@
     <Setting Name="Listview_SizeinMB" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="Listview_Installationsdate" Type="System.Boolean" Scope="User">
+    <Setting Name="Listview_InstallationDate" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="Listview_InstallationPath" Type="System.Boolean" Scope="User">
@@ -68,7 +68,7 @@
     <Setting Name="Listview_SizeinMB_Order" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">3</Value>
     </Setting>
-    <Setting Name="Listview_Installationsdate_Order" Type="System.Int32" Scope="User">
+    <Setting Name="Listview_InstallationDate_Order" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">4</Value>
     </Setting>
     <Setting Name="Listview_InstallationPath_Order" Type="System.Int32" Scope="User">
@@ -80,7 +80,7 @@
     <Setting Name="Listview_Icon_Order" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">7</Value>
     </Setting>
-    <Setting Name="Listview_RegistrKeyPath_Order" Type="System.Int32" Scope="User">
+    <Setting Name="Listview_RegistryKeyPath_Order" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">8</Value>
     </Setting>
     <Setting Name="Listview_RegistrySize_Order" Type="System.Int32" Scope="User">

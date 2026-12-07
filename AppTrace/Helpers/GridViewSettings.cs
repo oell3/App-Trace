@@ -5,10 +5,6 @@ namespace AppTrace.Helpers
     class GridViewSettings
     {
 
-        public static void LoadGridViewHeader(GridViewColumnCollection gridView)
-        {
-
-        }
 
         public static void LoadGridViewSettings(
 
@@ -31,7 +27,13 @@ namespace AppTrace.Helpers
 
                 if (gridView.Contains(column))
                 {
-                    gridView.Move(gridView.IndexOf(column), order);
+                    int targetIndex = Math.Clamp(order, 0, gridView.Count - 1);
+                    int currentIndex = gridView.IndexOf(column);
+
+                    if (currentIndex != targetIndex)
+                    {
+                        gridView.Move(currentIndex, targetIndex);
+                    }
                 }
 
             }
@@ -39,14 +41,24 @@ namespace AppTrace.Helpers
 
         public static void SortGridView(GridViewColumnCollection gridView, params (GridViewColumn Column, int Order)[] columns)
         {
-            var sortedColumns = columns.OrderBy(c => c.Order).Select(c => c.Column).ToList();
-            foreach (var column in sortedColumns)
+            var sortedColumns = columns
+                .OrderBy(c => c.Order)
+                .Select(c => c.Column)
+                .ToList();
+
+            for (int i = 0; i < sortedColumns.Count; i++)
             {
+                var column = sortedColumns[i];
                 if (gridView.Contains(column))
                 {
-                    gridView.Remove(column);
+                    int targetIndex = Math.Clamp(i, 0, gridView.Count - 1);
+                    int currentIndex = gridView.IndexOf(column);
+
+                    if (currentIndex != targetIndex)
+                    {
+                        gridView.Move(currentIndex, targetIndex);
+                    }
                 }
-                gridView.Add(column);
             }
         }
     }

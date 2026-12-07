@@ -3,22 +3,17 @@ using AppTrace.Models;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows;
-using Wpf.Ui.Controls;
+using System.Windows.Controls;
 
 namespace AppTrace
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : FluentWindow
+    public partial class MainWindow
     {
         private readonly ListViewSort _listView;
-        private ObservableCollection<AppInfo> _apps;
-
-        private void Window_Loaded(object sender, RoutedEventArgs e)
-        {
-
-        }
+        private ObservableCollection<AppInfo>? _apps;
 
         public MainWindow()
         {
@@ -26,15 +21,7 @@ namespace AppTrace
 
             _listView = new ListViewSort(InstalledPrograms);
 
-            GridViewSettings.LoadGridViewSettings(GridInstalledPrograms.Columns,
-                (NameColumn, Properties.Settings.Default.Listview_Name, Properties.Settings.Default.Listview_Name_Order),
-                (PublisherColumn, Properties.Settings.Default.Listview_Publisher, Properties.Settings.Default.Listview_Publisher_Order),
-                (VersionColumn, Properties.Settings.Default.Listview_Version, Properties.Settings.Default.Listview_Version_Order),
-                (SizeColumn, Properties.Settings.Default.Listview_SizeinMB, Properties.Settings.Default.Listview_SizeinMB_Order),
-                (RegistryKeyPathColumn, Properties.Settings.Default.Listview_RegistryKeyPath, Properties.Settings.Default.Listview_RegistrKeyPath_Order),
-                (LastStartUpColumn, Properties.Settings.Default.Listview_LastStartUp, Properties.Settings.Default.Listview_LastStartUp_Order),
-                (IconColumn, Properties.Settings.Default.Listview_Icon, Properties.Settings.Default.Listview_Icon_Order));
-
+            LoadSettings();
             Loaded += async (s, e) =>
                     {
                         var reader = new InstalledAppsReader();
@@ -44,37 +31,58 @@ namespace AppTrace
                         ProgramCountLabel.Content = _apps.Count.ToString();
                     };
 
-            GridInstalledPrograms.Columns[0].Width = double.NaN; // Set the width of the first column to auto-size
+
+        }
+
+        public void LoadSettings()
+        {
+            GridViewSettings.LoadGridViewSettings(GridInstalledPrograms.Columns,
+              (NameColumn, Properties.Settings.Default.Listview_Name, Properties.Settings.Default.Listview_Name_Order),
+              (PublisherColumn, Properties.Settings.Default.Listview_Publisher, Properties.Settings.Default.Listview_Publisher_Order),
+              (VersionColumn, Properties.Settings.Default.Listview_Version, Properties.Settings.Default.Listview_Version_Order),
+              (SizeColumn, Properties.Settings.Default.Listview_SizeinMB, Properties.Settings.Default.Listview_SizeinMB_Order),
+              (RegistryKeyPathColumn, Properties.Settings.Default.Listview_RegistryKeyPath, Properties.Settings.Default.Listview_RegistryKeyPath_Order),
+              (LastStartUpColumn, Properties.Settings.Default.Listview_LastStartUp, Properties.Settings.Default.Listview_LastStartUp_Order),
+              (IconColumn, Properties.Settings.Default.Listview_Icon, Properties.Settings.Default.Listview_Icon_Order),
+              (InstallationDateColumn, Properties.Settings.Default.Listview_InstallationDate, Properties.Settings.Default.Listview_InstallationDate_Order),
+                (InstallationPathColumn, Properties.Settings.Default.Listview_InstallationPath, Properties.Settings.Default.Listview_InstallationPath_Order),
+                (UninstallPathColumn, Properties.Settings.Default.Listview_UninstallPath, Properties.Settings.Default.Listview_UninstallPath_Order),
+                (RegistrySizeColumn, Properties.Settings.Default.Listview_RegistrySize, Properties.Settings.Default.Listview_RegistrySize_Order)
+                );
+
+            foreach (var column in GridInstalledPrograms.Columns)
+            {
+
+
+                column.Width = double.NaN; // Set the width to auto-size
+
+            }
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-
-
-            var settingsWindow = new SettingsWindow
+            var settingwindow = new SettingsWindow(
+                    (IconColumn, nameof(Properties.Settings.Default.Listview_Icon), nameof(Properties.Settings.Default.Listview_Icon_Order)),
+                    (NameColumn, nameof(Properties.Settings.Default.Listview_Name), nameof(Properties.Settings.Default.Listview_Name_Order)),
+                    (PublisherColumn, nameof(Properties.Settings.Default.Listview_Publisher), nameof(Properties.Settings.Default.Listview_Publisher_Order)),
+                    (VersionColumn, nameof(Properties.Settings.Default.Listview_Version), nameof(Properties.Settings.Default.Listview_Version_Order)),
+                    (SizeColumn, nameof(Properties.Settings.Default.Listview_SizeinMB), nameof(Properties.Settings.Default.Listview_SizeinMB_Order)),
+                    (RegistryKeyPathColumn, nameof(Properties.Settings.Default.Listview_RegistryKeyPath), nameof(Properties.Settings.Default.Listview_RegistryKeyPath_Order)),
+                    (RegistrySizeColumn, nameof(Properties.Settings.Default.Listview_RegistrySize), nameof(Properties.Settings.Default.Listview_RegistrySize_Order)),
+                    (InstallationDateColumn, nameof(Properties.Settings.Default.Listview_InstallationDate), nameof(Properties.Settings.Default.Listview_InstallationDate_Order)),
+                    (InstallationPathColumn, nameof(Properties.Settings.Default.Listview_InstallationPath), nameof(Properties.Settings.Default.Listview_InstallationPath_Order)),
+                    (UninstallPathColumn, nameof(Properties.Settings.Default.Listview_UninstallPath), nameof(Properties.Settings.Default.Listview_UninstallPath_Order)),
+                    (LastStartUpColumn, nameof(Properties.Settings.Default.Listview_LastStartUp), nameof(Properties.Settings.Default.Listview_LastStartUp_Order))
+                )
             {
-                Owner = this // Zentriert das Fenster über dem Hauptfenster
+                Owner = this
             };
-
-            settingsWindow.ShowDialog();
-
-
-        }
-
-        private void GridViewOrder_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
-        {
-
-        }
-
-
-        private void MSIWixBundle_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
-        {
-
+            settingwindow.ShowDialog();
         }
 
         private void DeinstallierenButton_Click(object sender, RoutedEventArgs e)
         {
-            var button = sender as System.Windows.Controls.Button;
+            var button = sender as Button;
 
             if (button == null || button.Tag == null)
             {

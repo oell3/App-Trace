@@ -26,6 +26,10 @@ namespace AppTrace.Helpers
             try
             {
                 var test = System.Diagnostics.Process.Start(process);
+                if (test != null)
+                {
+                    return -1;
+                }
                 test.WaitForExit();
 
                 if (test.ExitCode != 0)

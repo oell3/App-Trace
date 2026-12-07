@@ -12,7 +12,7 @@ namespace AppTrace.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "18.10.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "18.12.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -97,7 +97,7 @@ namespace AppTrace.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool Listview_Publisher {
             get {
                 return ((bool)(this["Listview_Publisher"]));
@@ -134,12 +134,12 @@ namespace AppTrace.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool Listview_Installationsdate {
+        public bool Listview_InstallationDate {
             get {
-                return ((bool)(this["Listview_Installationsdate"]));
+                return ((bool)(this["Listview_InstallationDate"]));
             }
             set {
-                this["Listview_Installationsdate"] = value;
+                this["Listview_InstallationDate"] = value;
             }
         }
         
@@ -290,12 +290,12 @@ namespace AppTrace.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("4")]
-        public int Listview_Installationsdate_Order {
+        public int Listview_InstallationDate_Order {
             get {
-                return ((int)(this["Listview_Installationsdate_Order"]));
+                return ((int)(this["Listview_InstallationDate_Order"]));
             }
             set {
-                this["Listview_Installationsdate_Order"] = value;
+                this["Listview_InstallationDate_Order"] = value;
             }
         }
         
@@ -338,12 +338,12 @@ namespace AppTrace.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("8")]
-        public int Listview_RegistrKeyPath_Order {
+        public int Listview_RegistryKeyPath_Order {
             get {
-                return ((int)(this["Listview_RegistrKeyPath_Order"]));
+                return ((int)(this["Listview_RegistryKeyPath_Order"]));
             }
             set {
-                this["Listview_RegistrKeyPath_Order"] = value;
+                this["Listview_RegistryKeyPath_Order"] = value;
             }
         }
         
