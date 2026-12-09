@@ -23,8 +23,52 @@ namespace AppTrace
             // Set the initial state of the checkbox based on the saved setting
             DarkModeCheckBox.IsChecked = Properties.Settings.Default.IsDarkMode;
 
+        private void FillGridViews()
+        {
+            ConfigureDragDropHandlers(ListViewOrder);
+            ConfigureDragDropHandlers(ListViewHidden);
+
+            var sortedColumns = _columnConfigs.OrderBy(c => (int)Properties.Settings.Default[c.OrderSettingName]);
+
+            foreach (var config in sortedColumns)
+            {
+                bool isVisible = (bool)Properties.Settings.Default[config.VisibleSettingName];
+
+                if (isVisible)
+                {
+                    ListViewOrder.Items.Add(config.Column.Header);
+
+                }
+                else
+                {
+                    ListViewHidden.Items.Add(config.Column.Header);
+                }
+            }
         }
 
+        private static void ConfigureDragDropHandlers(ListView listView)
+        {
+            listView.AddHandler(
+                UIElement.DropEvent,
+                new DragEventHandler((sender, e) => DragandDrop.HandleDrop(listView, e)),
+                handledEventsToo: true);
+            listView.AddHandler(
+                UIElement.DragOverEvent,
+                new DragEventHandler((sender, e) => DragandDrop.DragOverHandler(listView, e)),
+                handledEventsToo: true);
+            listView.AddHandler(
+                UIElement.DragEnterEvent,
+                new DragEventHandler(DragandDrop.DragEnterHandler),
+                handledEventsToo: true);
+            listView.AddHandler(
+                UIElement.DragLeaveEvent,
+                new DragEventHandler((sender, e) => e.Handled = true),
+                handledEventsToo: true);
+            listView.AddHandler(
+                UIElement.PreviewDropEvent,
+                new DragEventHandler(DragandDrop.PreviewDropHandler),
+                handledEventsToo: true);
+        }
         private void FillGridViews()
         {
             ConfigureDragDropHandlers(ListViewOrder);
