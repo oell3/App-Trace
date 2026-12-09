@@ -1,11 +1,5 @@
 <Solution>
-  <Folder Name="/Projektmappenelemente/">
-    <File Path="../../../Desktop/SysinternalsSuite/Autologon64.exe" />
-    <File Path="AppTrace/Autologon64.exe" />
-    <File Path="InstalledPrograms.xaml" />
-  </Folder>
-  <Folder Name="/Solution Items/">
-    <File Path=".editorconfig" />
-  </Folder>
+  <Folder Name="/Projektmappenelemente/" />
+  <Folder Name="/Solution Items/" />
   <Project Path="AppTrace/AppTrace.csproj" />
 </Solution>

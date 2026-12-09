@@ -1,5 +1,4 @@
 ﻿using AppTrace.Drag_and_Drop;
-using AppTrace.Themes;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -100,7 +99,7 @@ namespace AppTrace
 
             AppTrace.Properties.Settings.Default.Save();
 
-            ThemeManager.ApplyTheme(isDark ? "DarkTheme.xaml" : "LightTheme.xaml");
+            MainWindow.SetTheme(isDark);
 
             var mainWindow = Application.Current.MainWindow as MainWindow;
             mainWindow.LoadSettings();
