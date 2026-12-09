@@ -39,25 +39,15 @@
             <RowDefinition Height="40" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Background="{DynamicResource BgBrush}" Margin="0,0,0,53">
+        <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Background="{DynamicResource BgBrush}" Margin="0,0,0,39">
             <Button x:Name="Button_Settings" Content="Einstellungen" Click="Button_Click" Height="35" Margin="10,0,0,0" FontSize="11" Background="{DynamicResource BgBrush}" BorderThickness="0" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" />
         </Border>
 
-        <!-- Toolbar über die gesamte Fensterbreite -->
-        <ToolBarTray Grid.Row="0" Margin="0,50,0,1" Grid.Column="1" Grid.ColumnSpan="2">
-            <ToolBar>
-                <Button x:Name="Settings" Content="Einstellungen" Click="Button_Click" Height="25px" Margin="0" FontSize="11">
-                    <Button.Style>
-                        <Style/>
-                    </Button.Style>
-                </Button>
-            </ToolBar>
-        </ToolBarTray>
 
         <!-- Hauptinhalt -->
         <ListView x:Name="InstalledPrograms"
-                  SelectionMode="Single" Margin="10,59,0,10" Grid.Column="1"
-                  ItemTemplate="{StaticResource InstalledProgramsTemplate}" Grid.RowSpan="3">
+                  SelectionMode="Single" Margin="10,0,0,10" Grid.Column="1"
+                  ItemTemplate="{StaticResource InstalledProgramsTemplate}" Grid.Row="2">
             <ListView.View>
                 <GridView x:Name="GridInstalledPrograms">
                     <GridViewColumn x:Name="IconColumn"
@@ -228,7 +218,7 @@
                 </StackPanel>
             </ScrollViewer>
         </Grid>
-        <TextBox x:Name ="SearchBox" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="10,6,0,0" Grid.Row="2" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="SearchBox_TextChanged"/>
+        <TextBox l:TextBoxHelper.Placeholder="Programm suchen..."  x:Name ="Program_SearchBox" HorizontalAlignment="Center" TextWrapping="Wrap" Padding="3" VerticalAlignment="Top" Width="567" TextChanged="SearchBox_TextChanged" Grid.Column="1" Margin="0,43,0,0"/>
 
 
         <!-- Statusbereich -->

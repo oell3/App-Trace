@@ -22,12 +22,8 @@
 
         <!-- Hier kommen deine Einstellungs-Optionen rein -->
         <StackPanel Grid.Row="0" Grid.Column="0">
-            <CheckBox Name="DarkModeCheckBox" Content="Dunkles Design aktivieren" IsChecked="{Binding Source={x:Static props:Settings.Default}, Path=IsDarkMode, Mode=TwoWay}" />
-            <CheckBox Name="MsiBundlesCheckBox" Content="MSI Bundels anzeigen" IsChecked="{Binding Source={x:Static props:Settings.Default}, Path=IsMsiBundlesVisible, Mode=TwoWay}" />
-            <CheckBox Name="MicrosoftEntities" Content="Microsoft Dienste Autostarts anzeigen" IsChecked="{Binding Source={x:Static props:Settings.Default}, Path=MicrosoftEntries, Mode=TwoWay}" />
-            <CheckBox Name="WindowsEntries" Content="Windows Dienste Autostarts anzeigen" IsChecked="{Binding Source={x:Static props:Settings.Default}, Path=WindowsEntries, Mode=TwoWay}" />
-            <CheckBox Name="VirusTotalEntries" Content="Virus Total Dienste Autostarts anzeigen" IsChecked="{Binding Source={x:Static props:Settings.Default}, Path=VirusTotalEntries, Mode=TwoWay}" />
-        </StackPanel>
+            <CheckBox Name="DarkModeCheckBox" Foreground="{DynamicResource TextBrush}" Content="Dunkles Design aktivieren" IsChecked="{Binding Source={x:Static props:Settings.Default}, Path=IsDarkMode, Mode=TwoWay}" />
+     </StackPanel>
 
 
 

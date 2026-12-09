@@ -192,8 +192,6 @@ namespace AppTrace
             if (_apps is null)
                 return;
 
-            }
-        }
             try
             {
                 await _appsCache.SaveAsync(_apps.ToArray());
@@ -214,26 +212,8 @@ namespace AppTrace
             }
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
         private async void MainWindow_Closed(object? sender, EventArgs e)
         {
-            var settingwindow = new SettingsWindow(
-                    (IconColumn, nameof(Properties.Settings.Default.Listview_Icon), nameof(Properties.Settings.Default.Listview_Icon_Order)),
-                    (NameColumn, nameof(Properties.Settings.Default.Listview_Name), nameof(Properties.Settings.Default.Listview_Name_Order)),
-                    (PublisherColumn, nameof(Properties.Settings.Default.Listview_Publisher), nameof(Properties.Settings.Default.Listview_Publisher_Order)),
-                    (VersionColumn, nameof(Properties.Settings.Default.Listview_Version), nameof(Properties.Settings.Default.Listview_Version_Order)),
-                    (SizeColumn, nameof(Properties.Settings.Default.Listview_SizeinMB), nameof(Properties.Settings.Default.Listview_SizeinMB_Order)),
-                    (RegistryKeyPathColumn, nameof(Properties.Settings.Default.Listview_RegistryKeyPath), nameof(Properties.Settings.Default.Listview_RegistryKeyPath_Order)),
-                    (RegistrySizeColumn, nameof(Properties.Settings.Default.Listview_RegistrySize), nameof(Properties.Settings.Default.Listview_RegistrySize_Order)),
-                    (InstallationDateColumn, nameof(Properties.Settings.Default.Listview_InstallationDate), nameof(Properties.Settings.Default.Listview_InstallationDate_Order)),
-                    (InstallationPathColumn, nameof(Properties.Settings.Default.Listview_InstallationPath), nameof(Properties.Settings.Default.Listview_InstallationPath_Order)),
-                    (UninstallPathColumn, nameof(Properties.Settings.Default.Listview_UninstallPath), nameof(Properties.Settings.Default.Listview_UninstallPath_Order)),
-                    (LastStartUpColumn, nameof(Properties.Settings.Default.Listview_LastStartUp), nameof(Properties.Settings.Default.Listview_LastStartUp_Order))
-                )
-            {
-                Owner = this
-            };
-            settingwindow.ShowDialog();
             if (_processWatcher is not null)
                 await _processWatcher.DisposeAsync();
 
